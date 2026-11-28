@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --with ruff ruff check .
+      - run: |
+          uv run python -c "
+          from app.pipeline import summarize
+          t = 'We reviewed the roadmap. We will ship the release on Monday. The team should fix the login bug. Thanks everyone.'
+          r = summarize(t)
+          assert r['summary'], r
+          assert any('Monday' in a or 'login' in a for a in r['action_items']), r
+          print('whisper-pipeline ok:', r['mode'], '| actions:', len(r['action_items']))
+          "

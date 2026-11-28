@@ -1,0 +1,11 @@
+LICENSE
+README.md
+pyproject.toml
+app/__init__.py
+app/main.py
+app/pipeline.py
+whisper_pipeline.egg-info/PKG-INFO
+whisper_pipeline.egg-info/SOURCES.txt
+whisper_pipeline.egg-info/dependency_links.txt
+whisper_pipeline.egg-info/requires.txt
+whisper_pipeline.egg-info/top_level.txt
